@@ -158,14 +158,129 @@ Check your Browserslist config to be sure that your targets are set up correctly
       body.printing-helpcard .hc-formula { padding: 3px 5px; margin-bottom: 3px; font-size: 6.8pt; line-height: 1.25; }
       body.printing-helpcard .hc-two-col { grid-template-columns: 1fr 1fr !important; gap: 7px; }
       body.printing-helpcard .hc-num { padding: 0 2.5px; color: inherit !important; background: #fef08a !important; }
+      body.printing-helpcard #compactBar { display: none !important; }
+    }
+
+    /* Aba Celular: cabeçalho completo some e fica só a barra fina */
+    #compactBar { display: none; }
+    body.compact-nav #siteHeader { display: none !important; }
+    body.compact-nav #compactBar {
+      display: block;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      margin: 0 -1rem;
+      padding: 0.4rem 0.75rem 0.45rem;
+      background: rgba(248, 250, 252, 0.96);
+      border-bottom: 1px solid #e2e8f0;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+    body.compact-nav #pageShell { padding-top: 0; }
+    body.compact-nav #appMain { margin-top: 0.5rem !important; }
+    .compact-bar-row { display: flex; align-items: center; gap: 0.5rem; min-height: 2rem; }
+    .compact-badge {
+      flex: 0 0 auto;
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+      background: #2563eb;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+    }
+    .compact-subtitle {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .compact-menu-wrap { position: relative; margin-left: auto; flex: 0 0 auto; }
+    #compactMenuBtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.32rem 0.65rem;
+      border-radius: 0.6rem;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+    #compactMenuBtn:hover { background: #f8fafc; }
+    #compactMenu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      width: min(18.5rem, calc(100vw - 1.5rem));
+      max-height: min(70vh, 28rem);
+      overflow: auto;
+      padding: 0.35rem;
+      border-radius: 0.85rem;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+    }
+    #compactMenu button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.55rem 0.7rem;
+      border: 0;
+      border-radius: 0.6rem;
+      background: transparent;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+      cursor: pointer;
+    }
+    #compactMenu button + button { margin-top: 2px; }
+    #compactMenu button.is-active { background: #2563eb; color: #fff; }
+    #compactMenu button:not(.is-active):hover,
+    #compactMenu button:not(.is-active):focus-visible { background: #f1f5f9; }
+    @media print {
+      #compactBar { display: none !important; }
     }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased m-0 p-0">
-  <div class="max-w-7xl mx-auto px-4 py-5 space-y-5">
+  <div id="pageShell" class="max-w-7xl mx-auto px-4 py-5">
+
+    <!-- Barra fina, só com a aba Celular (Árvore) ativa -->
+    <div id="compactBar">
+      <div class="compact-bar-row">
+        <span class="compact-badge">Crédito 15977</span>
+        <span class="compact-subtitle">Árvore</span>
+        <div class="compact-menu-wrap">
+          <button type="button" id="compactMenuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="compactMenu">Abas <span aria-hidden="true">▾</span></button>
+          <div id="compactMenu" class="hidden" role="menu" aria-label="Trocar de aba">
+            <button type="button" role="menuitem" data-compact-tab="ins">1. Normativos (INs)</button>
+            <button type="button" role="menuitem" data-compact-tab="subjects">2. Estudos por Assunto</button>
+            <button type="button" role="menuitem" data-compact-tab="canvas">3. Canvas Geral</button>
+            <button type="button" role="menuitem" data-compact-tab="tables">4. Quadros Comparativos</button>
+            <button type="button" role="menuitem" data-compact-tab="flashcards">5. Flashcards</button>
+            <button type="button" role="menuitem" data-compact-tab="legislation">6. Legislação</button>
+            <button type="button" role="menuitem" data-compact-tab="simulado">7. Simulado (111 Questões)</button>
+            <button type="button" role="menuitem" data-compact-tab="helpcard">8. HelpCard (1 Folha A4)</button>
+            <button type="button" role="menuitem" data-compact-tab="mobile">9. 📱 Celular (Árvore)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="space-y-5">
 
     <!-- Header -->
-    <header class="rounded-2xl border border-slate-200 bg-white shadow-sm p-4 sm:p-5 space-y-4">
+    <header id="siteHeader" class="rounded-2xl border border-slate-200 bg-white shadow-sm p-4 sm:p-5 space-y-4">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2">
@@ -655,6 +770,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
     </section>
 
     </div><!-- /#appMain -->
+    </div><!-- /stack -->
 
   </div>
 
@@ -983,6 +1099,13 @@ Check your Browserslist config to be sure that your targets are set up correctly
     ];
 
     const STORAGE_KEY = 'unibb_15977_study_topics_done';
+    const PHONE_TAB_KEY = 'unibb_15977_phone_tab';
+    const TAB_IDS = ['ins', 'subjects', 'canvas', 'tables', 'flashcards', 'legislation', 'simulado', 'helpcard', 'mobile'];
+    function isPhoneViewport() {
+      if (window.matchMedia('(max-width: 767px)').matches) return true;
+      // Celular deitado: pouca altura, toque, e ainda não é um desktop.
+      return window.matchMedia('(pointer: coarse) and (max-height: 520px) and (max-width: 1024px)').matches;
+    }
     function safeRead(key, fallback) {
       try { return JSON.parse(window.localStorage.getItem(key) || 'null') ?? fallback; }
       catch { return fallback; }
@@ -1034,6 +1157,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
     }
 
     function switchTab(tab) {
+      if (!TAB_IDS.includes(tab)) tab = 'ins';
+      const wasCompact = document.body.classList.contains('compact-nav');
       activeTab = tab;
       ['ins', 'subjects', 'canvas', 'tables', 'flashcards', 'legislation', 'simulado', 'helpcard', 'mobile'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
@@ -1046,6 +1171,17 @@ Check your Browserslist config to be sure that your targets are set up correctly
             : 'bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200/70 hover:text-slate-900'
         }`;
       });
+      document.querySelectorAll('[data-compact-tab]').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.compactTab === tab);
+      });
+      const compact = tab === 'mobile';
+      document.body.classList.toggle('compact-nav', compact);
+      const compactMenu = document.getElementById('compactMenu');
+      const compactMenuBtn = document.getElementById('compactMenuBtn');
+      if (compactMenu) compactMenu.classList.add('hidden');
+      if (compactMenuBtn) compactMenuBtn.setAttribute('aria-expanded', 'false');
+      if (isPhoneViewport()) safeWrite(PHONE_TAB_KEY, tab);
+      if (wasCompact !== compact) window.scrollTo(0, 0);
       if (tab === 'ins') renderINs();
       if (tab === 'subjects') renderSubjectsView();
       if (tab === 'canvas') renderGrid();
@@ -1335,6 +1471,26 @@ Check your Browserslist config to be sure that your targets are set up correctly
     }
 
     document.querySelectorAll('.tab-btn').forEach(btn => btn.onclick = () => switchTab(btn.dataset.tab));
+    document.getElementById('compactMenuBtn').onclick = () => {
+      const menu = document.getElementById('compactMenu');
+      const open = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !open);
+      document.getElementById('compactMenuBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    document.querySelectorAll('[data-compact-tab]').forEach(btn => {
+      btn.onclick = () => switchTab(btn.dataset.compactTab);
+    });
+    document.addEventListener('click', (e) => {
+      const wrap = document.querySelector('.compact-menu-wrap');
+      if (!wrap || wrap.contains(e.target)) return;
+      document.getElementById('compactMenu').classList.add('hidden');
+      document.getElementById('compactMenuBtn').setAttribute('aria-expanded', 'false');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      document.getElementById('compactMenu').classList.add('hidden');
+      document.getElementById('compactMenuBtn').setAttribute('aria-expanded', 'false');
+    });
     document.getElementById('inSearch').oninput = e => { inSearchTerm = e.target.value; renderINs(); };
 
     // === ABA 8: HELPCARD CONTROLES ===
@@ -2267,7 +2423,11 @@ Check your Browserslist config to be sure that your targets are set up correctly
     renderLegislation();
     simUpdateHistoryBadge();
     simStart();
-    switchTab('ins');
+    const savedPhoneTab = safeRead(PHONE_TAB_KEY, null);
+    const startTab = isPhoneViewport()
+      ? (typeof savedPhoneTab === 'string' && TAB_IDS.includes(savedPhoneTab) ? savedPhoneTab : 'mobile')
+      : 'ins';
+    switchTab(startTab);
   </script>
 </body>
 </html>
