@@ -158,10 +158,11 @@ Check your Browserslist config to be sure that your targets are set up correctly
       body.printing-helpcard .hc-formula { padding: 3px 5px; margin-bottom: 3px; font-size: 6.8pt; line-height: 1.25; }
       body.printing-helpcard .hc-two-col { grid-template-columns: 1fr 1fr !important; gap: 7px; }
       body.printing-helpcard .hc-num { padding: 0 2.5px; color: inherit !important; background: #fef08a !important; }
-      body.printing-helpcard #compactBar { display: none !important; }
+      body.printing-helpcard #compactBar,
+      body.printing-helpcard .edge-nav { display: none !important; }
     }
 
-    /* Aba Celular: cabeçalho completo some e fica só a barra fina */
+    /* Barra fina: no celular em qualquer aba; no desktop só na aba Celular */
     #compactBar { display: none; }
     body.compact-nav #siteHeader { display: none !important; }
     body.compact-nav #compactBar {
@@ -221,7 +222,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       right: 0;
       top: calc(100% + 6px);
       width: min(18.5rem, calc(100vw - 1.5rem));
-      max-height: min(70vh, 28rem);
+      max-height: min(78vh, 36rem);
       overflow: auto;
       padding: 0.35rem;
       border-radius: 0.85rem;
@@ -229,7 +230,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
       background: #fff;
       box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
     }
-    #compactMenu button {
+    #compactMenu [data-compact-tab] {
       display: block;
       width: 100%;
       text-align: left;
@@ -243,26 +244,110 @@ Check your Browserslist config to be sure that your targets are set up correctly
       line-height: 1.3;
       cursor: pointer;
     }
-    #compactMenu button + button { margin-top: 2px; }
-    #compactMenu button.is-active { background: #2563eb; color: #fff; }
-    #compactMenu button:not(.is-active):hover,
-    #compactMenu button:not(.is-active):focus-visible { background: #f1f5f9; }
+    #compactMenu [data-compact-tab] + [data-compact-tab] { margin-top: 2px; }
+    #compactMenu [data-compact-tab].is-active { background: #2563eb; color: #fff; }
+    #compactMenu [data-compact-tab]:not(.is-active):hover,
+    #compactMenu [data-compact-tab]:not(.is-active):focus-visible { background: #f1f5f9; }
+    .compact-tools {
+      padding: 0.4rem 0.45rem 0.55rem;
+      margin-bottom: 0.35rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .compact-tool-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .compact-tool-label { font-size: 11px; font-weight: 700; color: #64748b; }
+    .compact-font { display: inline-flex; align-items: center; border: 1px solid #e2e8f0; border-radius: 0.65rem; background: #f8fafc; padding: 2px; }
+    .compact-font button {
+      border: 0;
+      background: transparent;
+      color: #334155;
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 1;
+      min-width: 2rem;
+      min-height: 1.85rem;
+      padding: 0.3rem 0.45rem;
+      border-radius: 0.45rem;
+      cursor: pointer;
+    }
+    .compact-font button:hover { background: #fff; }
+    #compactFontReset { font-variant-numeric: tabular-nums; min-width: 3rem; }
+    .compact-progress { margin-top: 0.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; font-size: 11px; color: #64748b; font-weight: 600; }
+    #compactProgressText { margin-left: auto; color: #0f172a; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .compact-progress-track { flex: 1 0 100%; height: 6px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+    #compactProgressBar { height: 100%; width: 0; background: #10b981; }
+    #compactResetProgress {
+      margin-top: 0.45rem;
+      width: 100%;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 0.6rem;
+      min-height: 2rem;
+      cursor: pointer;
+    }
+    #compactResetProgress:hover { background: #f8fafc; }
+    body.phone-nav #appMain { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .edge-nav {
+      display: none;
+      position: fixed;
+      top: 50%;
+      z-index: 30;
+      width: 44px;
+      height: 44px;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+      justify-content: center;
+      transform: translateY(-50%);
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.75);
+      background: rgba(255, 255, 255, 0.72);
+      color: #1e293b;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    body.phone-nav .edge-nav { display: flex; }
+    body.phone-nav .edge-nav:disabled { display: none; }
+    body.phone-nav .edge-nav-prev { left: 4px; }
+    body.phone-nav .edge-nav-next { right: 4px; }
+    .edge-nav:active { background: rgba(241, 245, 249, 0.92); }
     @media print {
-      #compactBar { display: none !important; }
+      #compactBar, .edge-nav { display: none !important; }
     }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased m-0 p-0">
   <div id="pageShell" class="max-w-7xl mx-auto px-4 py-5">
 
-    <!-- Barra fina, só com a aba Celular (Árvore) ativa -->
+    <!-- Barra fina: todas as abas no celular; no desktop, só a aba Celular -->
     <div id="compactBar">
       <div class="compact-bar-row">
         <span class="compact-badge">Crédito 15977</span>
-        <span class="compact-subtitle">Árvore</span>
+        <span id="compactTabTitle" class="compact-subtitle">Árvore</span>
         <div class="compact-menu-wrap">
           <button type="button" id="compactMenuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="compactMenu">Abas <span aria-hidden="true">▾</span></button>
           <div id="compactMenu" class="hidden" role="menu" aria-label="Trocar de aba">
+            <div class="compact-tools">
+              <div class="compact-tool-row">
+                <span class="compact-tool-label">Fonte</span>
+                <div class="compact-font" title="Alterar tamanho da fonte">
+                  <button type="button" id="compactFontDec" title="Diminuir fonte">A-</button>
+                  <button type="button" id="compactFontReset" title="Restaurar tamanho padrão">100%</button>
+                  <button type="button" id="compactFontInc" title="Aumentar fonte">A+</button>
+                </div>
+              </div>
+              <div class="compact-progress">
+                <span>Progresso Geral</span>
+                <span id="compactProgressText">0/45</span>
+                <div class="compact-progress-track"><div id="compactProgressBar"></div></div>
+              </div>
+              <button type="button" id="compactResetProgress">Limpar</button>
+            </div>
             <button type="button" role="menuitem" data-compact-tab="ins">1. Normativos (INs)</button>
             <button type="button" role="menuitem" data-compact-tab="subjects">2. Estudos por Assunto</button>
             <button type="button" role="menuitem" data-compact-tab="canvas">3. Canvas Geral</button>
@@ -774,6 +859,13 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
   </div>
 
+  <button type="button" id="tabPrev" class="edge-nav edge-nav-prev" aria-label="Voltar para a aba anterior" disabled>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button type="button" id="tabNext" class="edge-nav edge-nav-next" aria-label="Avançar para a próxima aba">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 6 15.5 12l-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
   <script>
     const INS_LIST = [
       {
@@ -1138,6 +1230,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
       fontScale = Math.max(80, Math.min(150, fontScale));
       document.documentElement.style.setProperty('--fs', String(fontScale / 100));
       document.getElementById('fontReset').textContent = `${fontScale}%`;
+      const compactFontReset = document.getElementById('compactFontReset');
+      if (compactFontReset) compactFontReset.textContent = `${fontScale}%`;
       safeWrite(FONT_KEY, fontScale);
     }
     document.getElementById('fontDec').onclick = () => { fontScale -= 10; applyFontScale(); };
@@ -1154,6 +1248,27 @@ Check your Browserslist config to be sure that your targets are set up correctly
       const pct = Math.round((count / total) * 100);
       document.getElementById('progressBar').style.width = `${pct}%`;
       document.getElementById('progressText').textContent = `${count}/${total}`;
+      const compactBar = document.getElementById('compactProgressBar');
+      const compactText = document.getElementById('compactProgressText');
+      if (compactBar) compactBar.style.width = `${pct}%`;
+      if (compactText) compactText.textContent = `${count}/${total}`;
+    }
+
+    function applyChromeMode(tab) {
+      const phone = isPhoneViewport();
+      document.body.classList.toggle('compact-nav', phone || tab === 'mobile');
+      document.body.classList.toggle('phone-nav', phone);
+      const titleEl = document.getElementById('compactTabTitle');
+      const activeBtn = document.querySelector(`[data-compact-tab="${tab}"]`);
+      if (titleEl && activeBtn) titleEl.textContent = activeBtn.textContent;
+      const prev = document.getElementById('tabPrev');
+      const next = document.getElementById('tabNext');
+      if (!prev || !next) return;
+      const i = TAB_IDS.indexOf(tab);
+      const atStart = i <= 0;
+      const atEnd = i < 0 || i >= TAB_IDS.length - 1;
+      prev.disabled = atStart;
+      next.disabled = atEnd;
     }
 
     function switchTab(tab) {
@@ -1174,14 +1289,15 @@ Check your Browserslist config to be sure that your targets are set up correctly
       document.querySelectorAll('[data-compact-tab]').forEach(btn => {
         btn.classList.toggle('is-active', btn.dataset.compactTab === tab);
       });
-      const compact = tab === 'mobile';
-      document.body.classList.toggle('compact-nav', compact);
+      const phone = isPhoneViewport();
+      const compact = phone || tab === 'mobile';
+      applyChromeMode(tab);
       const compactMenu = document.getElementById('compactMenu');
       const compactMenuBtn = document.getElementById('compactMenuBtn');
       if (compactMenu) compactMenu.classList.add('hidden');
       if (compactMenuBtn) compactMenuBtn.setAttribute('aria-expanded', 'false');
-      if (isPhoneViewport()) safeWrite(PHONE_TAB_KEY, tab);
-      if (wasCompact !== compact) window.scrollTo(0, 0);
+      if (phone) safeWrite(PHONE_TAB_KEY, tab);
+      if (phone || wasCompact !== compact) window.scrollTo(0, 0);
       if (tab === 'ins') renderINs();
       if (tab === 'subjects') renderSubjectsView();
       if (tab === 'canvas') renderGrid();
@@ -1480,6 +1596,20 @@ Check your Browserslist config to be sure that your targets are set up correctly
     document.querySelectorAll('[data-compact-tab]').forEach(btn => {
       btn.onclick = () => switchTab(btn.dataset.compactTab);
     });
+    const clickQuiet = (id) => document.getElementById(id).dispatchEvent(new MouseEvent('click', { bubbles: false }));
+    document.getElementById('compactFontDec').onclick = () => clickQuiet('fontDec');
+    document.getElementById('compactFontInc').onclick = () => clickQuiet('fontInc');
+    document.getElementById('compactFontReset').onclick = () => clickQuiet('fontReset');
+    document.getElementById('compactResetProgress').onclick = () => clickQuiet('resetProgress');
+    document.getElementById('tabPrev').onclick = () => {
+      const i = TAB_IDS.indexOf(activeTab);
+      if (i > 0) switchTab(TAB_IDS[i - 1]);
+    };
+    document.getElementById('tabNext').onclick = () => {
+      const i = TAB_IDS.indexOf(activeTab);
+      if (i >= 0 && i < TAB_IDS.length - 1) switchTab(TAB_IDS[i + 1]);
+    };
+    window.addEventListener('resize', () => applyChromeMode(activeTab));
     document.addEventListener('click', (e) => {
       const wrap = document.querySelector('.compact-menu-wrap');
       if (!wrap || wrap.contains(e.target)) return;
@@ -2409,6 +2539,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
       fontScale = Math.max(80, Math.min(150, fontScale));
       document.documentElement.style.setProperty('--fs', String(fontScale / 100));
       document.getElementById('fontReset').textContent = `${fontScale}%`;
+      const compactFontReset = document.getElementById('compactFontReset');
+      if (compactFontReset) compactFontReset.textContent = `${fontScale}%`;
       safeWrite(FONT_KEY, fontScale);
     }
     document.getElementById('fontDec').onclick = () => { fontScale -= 10; applyFontScale(); };
